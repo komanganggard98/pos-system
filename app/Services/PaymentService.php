@@ -14,9 +14,8 @@ class PaymentService {
             $subtotalOrder = 0;
             $preparedItems = [];
 
-            // Kunci baris produk (lockForUpdate) agar stok aman dari transaksi bersamaan
             foreach ($validated['items'] as $itemInput) {
-                $product = Product::lockForUpdate()->findOrFail($itemInput['product_id']);
+                $product = Product::findOrFail($itemInput['product_id']);
 
                 if (!$product->is_active) {
                     throw ValidationException::withMessages([
@@ -41,7 +40,7 @@ class PaymentService {
                 ];
             }
 
-            // Validasi Syarat Promo Diskon (> 1 juta & produk tertentu)
+            // Validasi Syarat Promo Diskon
             $discount = null;
             $eligibleProductIds = [];
 
@@ -97,7 +96,7 @@ class PaymentService {
                     if ($discount->type === 'percentage') {
                         $lineDiscount = $item['total_before'] * ($discount->value / 100);
                     } else {
-                        $lineDiscount = min($item['total_before'], $discount->value * $item['quantity']);
+                        $lineDiscount = min($item['total_before'], $discount->value);
                     }
 
                     $snapshotDiscount = [

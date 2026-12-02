@@ -25,7 +25,7 @@ export default function DiscountRulesCard({ discount = {}, errors = {} }: Props)
         discount?.type ?? 'percentage'
     );
     const [valueInput, setValueInput] = useState<string>(
-        discount?.value ? String(discount.value) : '20'
+        discount?.value ? String(+(discount.value?? 20)) : '20'
     );
 
     const [isActive, setIsActive] = useState<boolean>(
@@ -180,7 +180,7 @@ export default function DiscountRulesCard({ discount = {}, errors = {} }: Props)
                                     type="number"
                                     min="0"
                                     required
-                                    defaultValue={discount?.min_amount ?? '1000000'}
+                                    defaultValue={+(discount?.min_amount ?? '1000000').toString()}
                                     placeholder="1000000"
                                     className="pl-9"
                                 />

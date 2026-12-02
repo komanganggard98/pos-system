@@ -1,4 +1,4 @@
-import { Customer, Discount, PageProps, PaginatedData, Product } from ".";
+import { Discount, PageProps, PaginatedData, Product } from ".";
 
 export type PosProps = PageProps<{
     products: PaginatedData<Product>,

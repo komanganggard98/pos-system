@@ -159,7 +159,7 @@ export default function FormProduct({
                                                 min="0"
                                                 required
                                                 tabIndex={4}
-                                                defaultValue={product?.price ?? ''}
+                                                defaultValue={+(product?.price ?? 0).toString()}
                                                 placeholder="0"
                                                 className="pl-9"
                                             />

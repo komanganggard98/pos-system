@@ -84,16 +84,16 @@ export default function Index({ products, discounts = [], filter = '' }: PosProp
                 );
 
                 if (subtotal <= Number(discount.min_amount)) {
-                    discountWarning = `Minimal total belanja harus lebih dari ${formatRupiah(Number(discount.min_amount))}`;
+                    discountWarning = `Minimum spend must exceed ${formatRupiah(Number(discount.min_amount))}`;
                 } else if (eligibleItems.length === 0) {
-                    discountWarning = `Tidak ada produk yang termasuk dalam promo "${discount.name}"`;
+                    discountWarning = `No items eligible for "${discount.name}"`;
                 } else {
                     eligibleItems.forEach((item) => {
                         const lineTotal = Number(item.product.price) * item.quantity;
                         if (discount.type === 'percentage') {
                             discountAmount += lineTotal * (Number(discount.value) / 100);
                         } else {
-                            discountAmount += Math.min(lineTotal, Number(discount.value) * item.quantity);
+                            discountAmount += Math.min(lineTotal, Number(discount.value));
                         }
                     });
                 }
@@ -121,7 +121,7 @@ export default function Index({ products, discounts = [], filter = '' }: PosProp
         if (cart.length === 0 || calculation.discountWarning) return;
 
         if (Number(cashReceived) < calculation.total) {
-            alert('Uang tunai yang diterima kurang dari total tagihan.');
+            alert('Cash received is less than the total bill.');
             return;
         }
 
@@ -185,7 +185,7 @@ export default function Index({ products, discounts = [], filter = '' }: PosProp
                         <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 bg-white text-center dark:border-neutral-800 dark:bg-neutral-900">
                             <Package className="h-10 w-10 text-gray-400" />
                             <p className="mt-2 text-sm font-medium text-gray-600 dark:text-gray-300">
-                                Produk tidak ditemukan
+                                Product not found
                             </p>
                         </div>
                     ) : (
